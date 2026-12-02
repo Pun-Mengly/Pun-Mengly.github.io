@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengly Pun | Software Engineer & Web Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        darkbg: '#0b0f19',
+                        darkcard: 'rgba(17, 24, 39, 0.7)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles & Glassmorphism */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .dark .glass-nav {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Subtle Ambient Glow */
+        .glow-bg {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ---------- Mobile / responsive polish ---------- */
+        html {
+            scroll-padding-top: 5rem;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+        }
+
+        #mobileMenu:not(.hidden) {
+            animation: menuIn 0.25s ease-out;
+        }
+
+        @keyframes menuIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Heavy blur effects make scrolling janky on phones: lighten them */
+        @media (max-width: 767px) {
+
+            .glass-card,
+            .dark .glass-card {
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+            }
+
+            .glass-nav,
+            .dark .glass-nav {
+                -webkit-backdrop-filter: blur(10px);
+                backdrop-filter: blur(10px);
+            }
+
+            .glow-bg {
+                filter: blur(60px);
+                opacity: 0.18;
+            }
+        }
+
+        /* No sticky hover-zoom on touch screens */
+        @media (hover: none) {
+
+            .hover\:scale-\[1\.02\]:hover,
+            .hover\:scale-110:hover {
+                transform: none !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+    <!-- Ambient Glow Lights -->
+    <div class="glow-bg bg-brand-500 w-[350px] h-[350px] top-10 left-[-100px]"></div>
+    <div class="glow-bg bg-purple-500 w-[400px] h-[400px] top-[40%] right-[-100px]"></div>
+    <div class="glow-bg bg-blue-500 w-[300px] h-[300px] bottom-20 left-10"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-nav border-b border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#"
+                class="text-2xl font-extrabold tracking-tight text-brand-600 dark:text-brand-500 flex items-center gap-2">
+                <img src="data:image/jpeg;base64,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"
+                    alt="Mengly Pun"
+                    class="w-11 h-11 rounded-full object-cover shadow-lg shadow-brand-500/30 ring-2 ring-brand-500">
+                <span>Mengly<span class="text-slate-900 dark:text-white">.Pun</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">About</a>
+                <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Skills</a>
+                <a href="#experience"
+                    class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Experience</a>
+                <a href="#education"
+                    class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Education</a>
+                <a href="#projects"
+                    class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" aria-label="Toggle dark mode"
+                    class="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all focus:outline-none">
+                    <span id="themeIcon" class="text-lg inline-flex"><svg id="iconMoon"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="vertical-align:-0.125em">
+                            <path
+                                d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9.4-9.8.6-14.8.6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4s-8.6-18.3-18.5-20.5C294.4 2.2 275.4 0 256 0" />
+                        </svg><svg class="hidden" id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"
+                            width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                            style="vertical-align:-0.125em">
+                            <path
+                                d="M178.2-10.1c7.4-3.1 15.8-2.2 22.5 2.2l87.8 58.2 87.8-58.2c6.7-4.4 15.1-5.2 22.5-2.2S411.4-.5 413 7.3l20.9 103.2 103.2 20.9c7.8 1.6 14.4 7 17.4 14.3s2.2 15.8-2.2 22.5L494.1 256l58.2 87.8c4.4 6.7 5.2 15.1 2.2 22.5s-9.6 12.8-17.4 14.3l-103.3 20.8L413 504.7c-1.6 7.8-7 14.4-14.3 17.4s-15.8 2.2-22.5-2.2l-87.8-58.2-87.8 58.2c-6.7 4.4-15.1 5.2-22.5 2.2s-12.8-9.6-14.3-17.4L143 401.4 39.7 380.5c-7.8-1.6-14.4-7-17.4-14.3s-2.2-15.8 2.2-22.5L82.7 256l-58.2-87.8c-4.4-6.7-5.2-15.1-2.2-22.5s9.6-12.8 17.4-14.3L143 110.6 163.9 7.3c1.6-7.8 7-14.4 14.3-17.4M207.6 256a80.4 80.4 0 1 1 160.8 0 80.4 80.4 0 1 1-160.8 0m208.8 0a128.4 128.4 0 1 0-256.8 0 128.4 128.4 0 1 0 256.8 0" />
+                        </svg></span>
+                </button>
+                <a href="#contact"
+                    class="hidden sm:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-md shadow-brand-500/20">
+                    <span>Hire Me</span>
+                    <svg class="text-xs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em"
+                        height="1em" fill="currentColor" aria-hidden="true"
+                        style="display:inline-block;vertical-align:-0.125em">
+                        <path
+                            d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h370.7L297.3 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                    </svg>
+                </a>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Mobile Menu"
+                    class="md:hidden p-2 text-slate-700 dark:text-slate-300 focus:outline-none">
+                    <svg class="text-2xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em"
+                        height="1em" fill="currentColor" aria-hidden="true"
+                        style="display:inline-block;vertical-align:-0.125em">
+                        <path
+                            d="M0 96c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m448 160c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h384c17.7 0 32 14.3 32 32" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu"
+            class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-darkbg/95 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about"
+                class="mobile-link block py-2 text-slate-700 dark:text-slate-300 hover:text-brand-600 font-medium">About</a>
+            <a href="#skills"
+                class="mobile-link block py-2 text-slate-700 dark:text-slate-300 hover:text-brand-600 font-medium">Skills</a>
+            <a href="#experience"
+                class="mobile-link block py-2 text-slate-700 dark:text-slate-300 hover:text-brand-600 font-medium">Experience</a>
+            <a href="#education"
+                class="mobile-link block py-2 text-slate-700 dark:text-slate-300 hover:text-brand-600 font-medium">Education</a>
+            <a href="#projects"
+                class="mobile-link block py-2 text-slate-700 dark:text-slate-300 hover:text-brand-600 font-medium">Projects</a>
+            <a href="#contact"
+                class="mobile-link block py-2 text-slate-700 dark:text-slate-300 hover:text-brand-600 font-medium">Contact</a>
+            <a href="https://www.linkedin.com/in/mengly-pun-95838821a" target="_blank"
+                class="block text-center bg-brand-600 text-white py-2.5 rounded-xl font-semibold text-sm shadow-md mt-4">
+                Connect on LinkedIn
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="lg:min-h-screen pt-28 pb-14 sm:pt-32 sm:pb-20 flex items-center relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 text-brand-600 dark:text-brand-400 font-semibold text-xs tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Available for modern software projects
+                    </div>
+
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        Hi, I'm <span
+                            class="bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-purple-500">Mengly
+                            Pun</span>
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300">
+                        Software Engineer & Web Developer
+                    </p>
+
+                    <p
+                        class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Software Engineer focused on designing, developing, and supporting reliable web applications,
+                        enterprise systems, and backend services.
+                    </p>
+
+                    <!-- CTAs & Social Links -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#projects"
+                            class="w-full sm:w-auto px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-semibold text-center transition-all shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40">
+                            View My Work
+                        </a>
+                        <a href="#contact"
+                            class="w-full sm:w-auto px-8 py-3.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-xl font-semibold text-center transition-all border border-slate-300 dark:border-slate-700">
+                            Get In Touch
+                        </a>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="pt-6 flex items-center justify-center lg:justify-start gap-5">
+                        <a href="https://www.linkedin.com/in/mengly-pun-95838821a" target="_blank"
+                            rel="noopener font-medium" aria-label="LinkedIn Profile"
+                            class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:scale-110 transition-all shadow-sm">
+                            <svg class="text-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em"
+                                height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8c0-14.3 5.7-27.9 15.8-38S39.6 0 53.8 0s27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3M447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
+                            </svg>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener font-medium"
+                            aria-label="GitHub Profile"
+                            class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:scale-110 transition-all shadow-sm">
+                            <svg class="text-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em"
+                                height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2" />
+                            </svg>
+                        </a>
+                        <a href="mailto:punmengly168@gmail.com" aria-label="Send Email"
+                            class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-rose-500 hover:scale-110 transition-all shadow-sm">
+                            <svg class="text-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em"
+                                height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic / Avatar -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[21rem] sm:max-w-sm lg:w-96 lg:max-w-none lg:h-96">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-purple-600 rounded-3xl rotate-6 opacity-30 blur-lg">
+                        </div>
+                        <div
+                            class="relative w-full h-full glass-card rounded-3xl p-4 flex flex-col justify-between overflow-hidden shadow-2xl border border-slate-200/50 dark:border-slate-700/50">
+                            <!-- Code Snippet Decor -->
+                            <div
+                                class="p-4 bg-slate-900 rounded-2xl text-xs font-mono text-slate-300 shadow-inner h-full flex flex-col justify-between">
+                                <div class="flex items-center gap-2 mb-3 border-b border-slate-800 pb-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    <span class="ml-2 text-slate-500 text-[10px]">developer.ts</span>
+                                </div>
+                                <div class="space-y-1.5 overflow-hidden">
+                                    <p><span class="text-purple-400">const</span> <span
+                                            class="text-blue-400">developer</span> = {</p>
+                                    <p class="pl-4"><span class="text-slate-400">name:</span> <span
+                                            class="text-emerald-400">'Mengly Pun'</span>,</p>
+                                    <p class="pl-4"><span class="text-slate-400">role:</span> <span
+                                            class="text-emerald-400">'Software Engineer'</span>,</p>
+                                    <p class="pl-4"><span class="text-slate-400">passions:</span> [<span
+                                            class="text-amber-300">'Web'</span>, <span
+                                            class="text-amber-300">'Mobile'</span>, <span
+                                            class="text-amber-300">'UI/UX'</span>],</p>
+                                    <p class="pl-4"><span class="text-slate-400">location:</span> <span
+                                            class="text-emerald-400">'Cambodia'</span>,</p>
+                                    <p class="pl-4"><span class="text-slate-400">hardWorker:</span> <span
+                                            class="text-purple-400">true</span></p>
+                                    <p>};</p>
+                                    <p class="pt-2"><span class="text-blue-400">developer</span>.<span
+                                            class="text-yellow-400">buildAwesomeProducts</span>();</p>
+                                </div>
+                                <div
+                                    class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
+                                    <span>UTF-8</span>
+                                    <span class="text-emerald-400"><svg class="text-[10px]"
+                                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em"
+                                            height="1em" fill="currentColor" aria-hidden="true"
+                                            style="display:inline-block;vertical-align:-0.125em">
+                                            <path
+                                                d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z" />
+                                        </svg> Ready to code</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">About Me
+                </h2>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">
+                    Discover my background, core values, and overall engineering workflow.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Main Bio Card -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                            Engineering modern applications with passion & precision.
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            I am a Software Engineer based in Cambodia, focused on building and maintaining scalable web
+                            applications and enterprise systems. My work includes loan management platforms, business
+                            portals, backend services, API integrations, and database-driven applications.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            I thrive on continuous learning, staying updated with modern best practices, and
+                            collaborating with cross-functional teams to solve real-world problems.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Badges -->
+                    <div
+                        class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8 mt-6 border-t border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-brand-500/10 rounded-xl text-brand-600 dark:text-brand-400">
+                                <svg class="text-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"
+                                    width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                    style="display:inline-block;vertical-align:-0.125em">
+                                    <path
+                                        d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white text-sm">Clean Code</h4>
+                                <p class="text-xs text-slate-500">Maintainable & Modular</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-purple-500/10 rounded-xl text-purple-600 dark:text-purple-400">
+                                <svg class="text-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"
+                                    width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                    style="display:inline-block;vertical-align:-0.125em">
+                                    <path
+                                        d="M16 64C16 28.7 44.7 0 80 0h224c35.3 0 64 28.7 64 64v384c0 35.3-28.7 64-64 64H80c-35.3 0-64-28.7-64-64zm112 376c0 13.3 10.7 24 24 24h80c13.3 0 24-10.7 24-24s-10.7-24-24-24h-80c-13.3 0-24 10.7-24 24M304 64H80v304h224z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white text-sm">Responsive</h4>
+                                <p class="text-xs text-slate-500">Mobile-First Design</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-600 dark:text-emerald-400">
+                                <svg class="text-xl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                    width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                    style="display:inline-block;vertical-align:-0.125em">
+                                    <path
+                                        d="M128 320H24.5c-24.9 0-40.2-27.1-27.4-48.5L50 183.3c8.7-14.5 24.3-23.3 41.2-23.3h95C262.3 31.1 375.8 24.6 451.7 35.7c12.8 1.9 22.8 11.9 24.6 24.6 11.1 75.9 4.6 189.4-124.3 265.5v95c0 16.9-8.8 32.5-23.3 41.2l-88.2 52.9c-21.3 12.8-48.5-2.6-48.5-27.4V384c0-35.3-28.7-64-64-64h-.1zm272-160a48 48 0 1 0-96 0 48 48 0 1 0 96 0" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-white text-sm">Fast Performance</h4>
+                                <p class="text-xs text-slate-500">Optimized UX</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div
+                        class="glass-card p-6 rounded-3xl flex flex-col justify-center items-center text-center shadow-lg hover:scale-[1.02] transition-transform">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-brand-600 dark:text-brand-400">5+</span>
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-2">Years of
+                            Experience</span>
+                    </div>
+
+                    <div
+                        class="glass-card p-6 rounded-3xl flex flex-col justify-center items-center text-center shadow-lg hover:scale-[1.02] transition-transform">
+                        <span
+                            class="text-4xl sm:text-5xl font-extrabold text-purple-600 dark:text-purple-400">15+</span>
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-2">Projects
+                            Delivered</span>
+                    </div>
+
+                    <div
+                        class="glass-card p-6 rounded-3xl flex flex-col justify-center items-center text-center shadow-lg hover:scale-[1.02] transition-transform">
+                        <span
+                            class="text-4xl sm:text-5xl font-extrabold text-emerald-600 dark:text-emerald-400">100%</span>
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-2">Client
+                            Satisfaction</span>
+                    </div>
+
+                    <div
+                        class="glass-card p-6 rounded-3xl flex flex-col justify-center items-center text-center shadow-lg hover:scale-[1.02] transition-transform">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-amber-500">24/7</span>
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-2">Continuous
+                            Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-16 sm:py-24 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Technical
+                    Skills</h2>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">
+                    Technologies and tools used across enterprise applications, APIs, databases, and deployment
+                    workflows.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-3xl shadow-md">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4"><svg class="text-brand-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z" />
+                        </svg>Languages & Backend</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        <li>C# / .NET Framework / .NET</li>
+                        <li>ASP.NET Web Forms</li>
+                        <li>ASP.NET Core Web API</li>
+                        <li>Java / Spring Boot</li>
+                        <li>JavaScript</li>
+                        <li>RESTful API development</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-3xl shadow-md">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4"><svg class="text-emerald-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2s-127.6-9.5-174.5-26.2c-17.6-6.3-34.7-14.2-49.5-24V288c0 44.2 100.3 80 224 80s224-35.8 224-80zm0-77.8V80c0-44.2-100.3-80-224-80S0 35.8 0 80v48c0 44.2 100.3 80 224 80s224-35.8 224-80m-49.5 261.8C351.6 406.5 289.9 416 224 416s-127.6-9.5-174.5-26.2c-17.6-6.3-34.7-14.2-49.5-24V432c0 44.2 100.3 80 224 80s224-35.8 224-80v-66.2c-14.8 9.8-31.8 17.7-49.5 24" />
+                        </svg>Databases & Data</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        <li>Microsoft SQL Server</li>
+                        <li>Oracle Database</li>
+                        <li>PostgreSQL</li>
+                        <li>Entity Framework Core</li>
+                        <li>ADO.NET</li>
+                        <li>SQL query analysis and optimization</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-3xl shadow-md">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4"><svg class="text-purple-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M232.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0l-218.6-101C5.4 145.8 0 137.3 0 128s5.4-17.9 13.9-21.8zM48.1 218.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0L464 218.4l34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0l-218.6-101C5.4 273.8 0 265.3 0 256s5.4-17.9 13.9-21.8L48 218.4zM13.9 362.2 48 346.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0l-218.5-101C5.4 401.8 0 393.3 0 384s5.4-17.9 13.9-21.8" />
+                        </svg>Application Development</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        <li>Blazor / Radzen</li>
+                        <li>Entity Framework Database First</li>
+                        <li>OData</li>
+                        <li>SignalR</li>
+                        <li>JWT authentication</li>
+                        <li>Hangfire background jobs</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-3xl shadow-md">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4"><svg class="text-cyan-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M0 336c0 79.5 64.5 144 144 144h304c70.7 0 128-57.3 128-128 0-51.6-30.5-96.1-74.5-116.3 6.7-13.1 10.5-28 10.5-43.7 0-53-43-96-96-96-17.7 0-34.2 4.8-48.4 13.1C343.5 63.3 295.4 32 240 32 160.5 32 96 96.5 96 176c0 8 .7 15.9 1.9 23.5C41 218.7 0 272.6 0 336" />
+                        </svg>DevOps & Infrastructure</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        <li>Docker</li>
+                        <li>Red Hat Enterprise Linux</li>
+                        <li>CI/CD pipelines</li>
+                        <li>IIS deployment and application pools</li>
+                        <li>Git / GitHub</li>
+                        <li>Linux service troubleshooting</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-3xl shadow-md">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4"><svg class="text-amber-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M128-32c17.7 0 32 14.3 32 32v96h128V0c0-17.7 14.3-32 32-32s32 14.3 32 32v96h64c17.7 0 32 14.3 32 32s-14.3 32-32 32v64c0 95.1-69.2 174.1-160 189.3V480c0 17.7-14.3 32-32 32s-32-14.3-32-32v-66.7C101.2 398.1 32 319.1 32 224v-64c-17.7 0-32-14.3-32-32s14.3-32 32-32h64V0c0-17.7 14.3-32 32-32" />
+                        </svg>Integration & Reporting</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        <li>REST / SOAP Web Services</li>
+                        <li>APIM integration</li>
+                        <li>Firebase Cloud Messaging</li>
+                        <li>JasperReports</li>
+                        <li>Postman</li>
+                        <li>Seq structured logging</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-3xl shadow-md">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4"><svg class="text-rose-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"
+                            fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M192 64c0-17.7 14.3-32 32-32h64c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32h-8v64h120c39.8 0 72 32.2 72 72v56h8c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-64c0-17.7 14.3-32 32-32h8v-56c0-13.3-10.7-24-24-24H280v80h8c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-64c0-17.7 14.3-32 32-32h8v-80H112c-13.3 0-24 10.7-24 24v56h8c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32v-64c0-17.7 14.3-32 32-32h8v-56c0-39.8 32.2-72 72-72h120v-64h-8c-17.7 0-32-14.3-32-32z" />
+                        </svg>Engineering Practices</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        <li>Object-oriented programming</li>
+                        <li>Database design and integration</li>
+                        <li>API testing and debugging</li>
+                        <li>Performance analysis</li>
+                        <li>Production support and troubleshooting</li>
+                        <li>UAT / SIT coordination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-16 sm:py-24 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Professional Experience</h2>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">Experience building, maintaining, and
+                    supporting business applications across financial technology and enterprise software.</p>
+            </div>
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 sm:ml-32">
+                <!-- AMK: Senior Technology Development Engineer -->
+                <div class="relative pl-8 sm:pl-10 mb-8">
+                    <div
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-darkbg">
+                    </div>
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Senior Technology Development
+                                Engineer</h3>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Jun
+                                2024 – Present</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">AMK Microfinance
+                            Institution Plc. · Phnom Penh, Cambodia</p>
+                        <ul
+                            class="list-disc list-inside space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <li>Break down development tasks and delegate work across the team.</li>
+                            <li>Improve the performance and reliability of production applications.</li>
+                            <li>Prepare and maintain technical documentation, including architecture flows, system
+                                technology documents, and maintenance checklists.</li>
+                            <li>Provide support and follow up on tasks carried over from the previous role.</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Team
+                                Coordination</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Performance
+                                Tuning</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Technical
+                                Documentation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AMK: Technology Development Engineer -->
+                <div class="relative pl-8 sm:pl-10 mb-8">
+                    <div
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-darkbg">
+                    </div>
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Technology Development Engineer
+                            </h3>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-600 dark:text-slate-300">Apr
+                                2023 – Sep 2024</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">AMK Microfinance
+                            Institution Plc. · Phnom Penh, Cambodia</p>
+                        <ul
+                            class="list-disc list-inside space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <li>Maintained the Loan Application and Lending Application systems.</li>
+                            <li>Maintained the Referral Application and Standard Loan Contract Application.</li>
+                            <li>Maintained the NBC Report Application and Lucky Draw Application.</li>
+                            <li>Supported application maintenance, issue investigation, and ongoing system improvements.
+                            </li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">ASP.NET
+                                Web API</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Spring
+                                Boot</span>
+                            <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">C#
+                                / .NET</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">SQL
+                                Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATECH: Full Stack Developer -->
+                <div class="relative pl-8 sm:pl-10 mb-8">
+                    <div
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-darkbg">
+                    </div>
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Full Stack Developer</h3>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-600 dark:text-slate-300">Mar
+                                2021 – Apr 2023</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">ATECH Group Co., Ltd. ·
+                            Phnom Penh, Cambodia</p>
+                        <ul
+                            class="list-disc list-inside space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <li>Maintained and enhanced the DINEX System.</li>
+                            <li>Built a platform for the food and beverage industry.</li>
+                            <li>Developed a mobile printing service for Acumatica.</li>
+                            <li>Monitored systems using Microsoft Azure services.</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Full
+                                Stack Development</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Acumatica</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Mobile
+                                Printing</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Microsoft
+                                Azure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATECH: Intern -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div
+                        class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-darkbg">
+                    </div>
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Intern</h3>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-600 dark:text-slate-300">Dec
+                                2020 – Mar 2021</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">ATECH Group Co., Ltd. ·
+                            Phnom Penh, Cambodia</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Started professional
+                            software development experience through an internship at ATECH Group.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">HTML5</span>
+                            <span
+                                class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-md">Flutter</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-16 sm:py-24 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Education
+                </h2>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="glass-card max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl shadow-lg mb-8">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">CAM-ASEAN</h3>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">General Chinese Program
+                        </p>
+                    </div>
+                    <span
+                        class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400">Oct
+                        2025 – Present</span>
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-slate-900 dark:text-white mb-3">Language proficiency</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Chinese
+                            (Mandarin) – HSK 2–3</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl shadow-lg">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Royal University of Phnom Penh</h3>
+                        <p class="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-1">Bachelor's Degree in
+                            Computer Science</p>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Phnom Penh, Cambodia</p>
+                    </div>
+                    <span
+                        class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400">2019
+                        – 2023</span>
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-slate-900 dark:text-white mb-3">Relevant coursework and technical
+                        subjects</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Project
+                            Management</span>
+                        <span
+                            class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Object-Oriented
+                            Analysis & Design</span>
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">C / C++
+                            / C#</span>
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Java /
+                            JavaScript / PHP</span>
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Database
+                            Management Systems</span>
+                        <span
+                            class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Management
+                            Information Systems</span>
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Linux
+                            (CentOS 7 / Fedora)</span>
+                        <span
+                            class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Networking</span>
+                        <span class="text-xs font-semibold bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-lg">Data
+                            Structures & Algorithms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-16 sm:py-24 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Featured
+                    Projects</h2>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">
+                    Selected web systems and portals I have worked on.
+                </p>
+
+                <!-- Category Filters -->
+                <div class="flex justify-center gap-3 mt-8 flex-wrap" id="projectFilters">
+                    <button data-filter="all"
+                        class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-md transition-all">All
+                        Projects</button>
+                    <button data-filter="web"
+                        class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">Web
+                        Apps</button>
+                </div>
+            </div>
+
+            <!-- Project Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="projectsGrid">
+
+                <!-- Project 1: AMK Loan Management System -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden shadow-lg border border-slate-200/60 dark:border-slate-800/60 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300"
+                    data-category="web">
+                    <div>
+                        <div
+                            class="h-48 bg-gradient-to-tr from-brand-600 to-indigo-800 p-6 flex items-center justify-center text-white relative">
+                            <svg class="text-6xl opacity-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M238.7 5.1c10.5-6.8 24.1-6.8 34.6 0l224 144c11.9 7.7 17.4 22.3 13.4 35.9s-16.5 23-30.7 23h-32v208l51.2 38.4c8.1 6 12.8 15.5 12.8 25.6 0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32 0-10.1 4.7-19.6 12.8-25.6L64 416V208H32c-14.2 0-26.7-9.4-30.7-23s1.5-28.3 13.4-35.9zM336 208v208h64V208zM224 416h64V208h-64zM112 208v208h64V208z" />
+                            </svg>
+                            <span
+                                class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white uppercase tracking-wider">Web
+                                Application</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Loan Management System
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">An enterprise
+                                web-based loan management platform for AMK Bank, supporting lending workflows and
+                                related operational processes.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-brand-500/10 text-brand-600 dark:text-brand-400 font-semibold px-2.5 py-1 rounded-lg">C#
+                                    / .NET</span>
+                                <span
+                                    class="text-xs bg-brand-500/10 text-brand-600 dark:text-brand-400 font-semibold px-2.5 py-1 rounded-lg">ASP.NET</span>
+                                <span
+                                    class="text-xs bg-brand-500/10 text-brand-600 dark:text-brand-400 font-semibold px-2.5 py-1 rounded-lg">SQL
+                                    Server</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="p-6 pt-0 border-t border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between mt-4">
+                        <a href="https://tabportal.amkbank.com.kh/" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1"><span>Visit
+                                Project</span> <svg class="text-[10px]" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.3 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32zM80 96c-44.2 0-80 35.8-80 80v256c0 44.2 35.8 80 80 80h256c44.2 0 80-35.8 80-80v-80c0-17.7-14.3-32-32-32s-32 14.3-32 32v80c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V176c0-8.8 7.2-16 16-16h80c17.7 0 32-14.3 32-32s-14.3-32-32-32z" />
+                            </svg></a>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">AMK Bank</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Snow Portal -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden shadow-lg border border-slate-200/60 dark:border-slate-800/60 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300"
+                    data-category="web">
+                    <div>
+                        <div
+                            class="h-48 bg-gradient-to-tr from-purple-600 to-pink-600 p-6 flex items-center justify-center text-white relative">
+                            <svg class="text-6xl opacity-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"
+                                width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M335.1 160c.6-5.3.9-10.6.9-16C336 64.5 271.5 0 192 0S48 64.5 48 144c0 5.4.3 10.7.9 16H48c-26.5 0-48 21.5-48 48s21.5 48 48 48h288c26.5 0 48-21.5 48-48s-21.5-48-48-48zM64 304l105.2 225.5c4.1 8.8 13 14.5 22.8 14.5s18.6-5.7 22.8-14.5L320 304z" />
+                            </svg>
+                            <span
+                                class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white uppercase tracking-wider">Web
+                                Portal</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Snow Portal</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">A web portal
+                                project for the Snow Yogurt platform.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold px-2.5 py-1 rounded-lg">Web
+                                    Development</span>
+                                <span
+                                    class="text-xs bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold px-2.5 py-1 rounded-lg">Portal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="p-6 pt-0 border-t border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between mt-4">
+                        <a href="https://mobile-portal.mysnowyogurt.com" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1"><span>Visit
+                                Project</span> <svg class="text-[10px]" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.3 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32zM80 96c-44.2 0-80 35.8-80 80v256c0 44.2 35.8 80 80 80h256c44.2 0 80-35.8 80-80v-80c0-17.7-14.3-32-32-32s-32 14.3-32 32v80c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V176c0-8.8 7.2-16 16-16h80c17.7 0 32-14.3 32-32s-14.3-32-32-32z" />
+                            </svg></a>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Snow Yogurt</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: iSAF MIS Portal -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden shadow-lg border border-slate-200/60 dark:border-slate-800/60 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300"
+                    data-category="web">
+                    <div>
+                        <div
+                            class="h-48 bg-gradient-to-tr from-emerald-600 to-teal-700 p-6 flex items-center justify-center text-white relative">
+                            <svg class="text-6xl opacity-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208h32v208l-51.2 38.4C4.7 460.4 0 469.9 0 480c0 17.7 14.3 32 32 32h448c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6L448 416V208h32c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208v208h-64V208zm-112 0v208h-64V208zm-112 0v208h-64V208zm80-112a32 32 0 1 1 0 64 32 32 0 1 1 0-64" />
+                            </svg>
+                            <span
+                                class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white uppercase tracking-wider">MIS
+                                Web Portal</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">iSAF MIS Portal</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">A Management
+                                Information System portal for the iSAF platform, hosted by Cambodia's National Committee
+                                for Sub-National Democratic Development.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold px-2.5 py-1 rounded-lg">Web
+                                    Application</span>
+                                <span
+                                    class="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold px-2.5 py-1 rounded-lg">MIS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="p-6 pt-0 border-t border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between mt-4">
+                        <a href="https://mis.ncdd.gov.kh/isaf" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1"><span>Visit
+                                Project</span> <svg class="text-[10px]" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.3 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32zM80 96c-44.2 0-80 35.8-80 80v256c0 44.2 35.8 80 80 80h256c44.2 0 80-35.8 80-80v-80c0-17.7-14.3-32-32-32s-32 14.3-32 32v80c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V176c0-8.8 7.2-16 16-16h80c17.7 0 32-14.3 32-32s-14.3-32-32-32z" />
+                            </svg></a>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">NCDDS / iSAF</span>
+                    </div>
+                </div>
+                <!-- Project 4: Fabex POS -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden shadow-lg border border-slate-200/60 dark:border-slate-800/60 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300"
+                    data-category="web">
+                    <div>
+                        <div
+                            class="h-48 bg-gradient-to-tr from-amber-500 to-orange-600 p-6 flex items-center justify-center text-white relative">
+                            <svg class="text-6xl opacity-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path d="M4 2h16v20l-3-2-2.5 2L12 20l-2.5 2L7 20l-3 2V2zm4 5v2h8V7H8zm0 4v2h8v-2H8z" />
+                            </svg>
+                            <span
+                                class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white uppercase tracking-wider">POS
+                                System</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Fabex POS</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">A web-based
+                                point-of-sale system for managing items, orders, and invoice printing.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold px-2.5 py-1 rounded-lg">Blazor</span>
+                                <span
+                                    class="text-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold px-2.5 py-1 rounded-lg">POS</span>
+                                <span
+                                    class="text-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold px-2.5 py-1 rounded-lg">C#
+                                    / .NET</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="p-6 pt-0 border-t border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between mt-4">
+                        <a href="http://fabbex-portal.runasp.net" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1"><span>Visit
+                                Project</span> <svg class="text-[10px]" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.3 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32zM80 96c-44.2 0-80 35.8-80 80v256c0 44.2 35.8 80 80 80h256c44.2 0 80-35.8 80-80v-80c0-17.7-14.3-32-32-32s-32 14.3-32 32v80c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V176c0-8.8 7.2-16 16-16h80c17.7 0 32-14.3 32-32s-14.3-32-32-32z" />
+                            </svg></a>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Fabex</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Get In
+                    Touch</h2>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">
+                    Have a project in mind or want to connect? Send me a message!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Info Cards -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card p-6 rounded-3xl flex items-center gap-5 shadow-lg">
+                        <div
+                            class="w-14 h-14 bg-brand-500/10 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"
+                                fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Email Me</h3>
+                            <a href="mailto:punmengly168@gmail.com"
+                                class="text-base font-bold text-slate-900 dark:text-white hover:text-brand-600 transition-colors">
+                                punmengly168@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl flex items-center gap-5 shadow-lg">
+                        <div
+                            class="w-14 h-14 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                                fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8c0-14.3 5.7-27.9 15.8-38S39.6 0 53.8 0s27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3M447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">LinkedIn Profile</h3>
+                            <a href="https://www.linkedin.com/in/mengly-pun-95838821a" target="_blank"
+                                class="text-base font-bold text-slate-900 dark:text-white hover:text-brand-600 transition-colors">
+                                linkedin.com/in/mengly-pun
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl flex items-center gap-5 shadow-lg">
+                        <div
+                            class="w-14 h-14 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="1em" height="1em"
+                                fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M0 188.6C0 84.4 86 0 192 0s192 84.4 192 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0C120.1 450.9-.1 307.9-.1 188.6zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Location</h3>
+                            <p class="text-base font-bold text-slate-900 dark:text-white">
+                                Phnom Penh, Cambodia
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl shadow-xl">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name"
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Your
+                                    Name</label>
+                                <input type="text" id="name" required placeholder="John Doe"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            </div>
+                            <div>
+                                <label for="email"
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Your
+                                    Email</label>
+                                <input type="email" id="email" required placeholder="john@example.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject"
+                                class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Subject</label>
+                            <input type="text" id="subject" required placeholder="Project Inquiry / Job Opportunity"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label for="message"
+                                class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Message</label>
+                            <textarea id="message" rows="4" required
+                                placeholder="Hello Mengly, I'd like to discuss a project..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-brand-500/25 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <svg class="text-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="1em"
+                                height="1em" fill="currentColor" aria-hidden="true"
+                                style="display:inline-block;vertical-align:-0.125em">
+                                <path
+                                    d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z" />
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Alert Box Replacement -->
+                    <div id="formSuccess"
+                        class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm text-center font-medium">
+                        <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em"
+                            height="1em" fill="currentColor" aria-hidden="true"
+                            style="display:inline-block;vertical-align:-0.125em">
+                            <path
+                                d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512m118-366.3c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8l135.9-187c7.8-10.7 5.4-25.7-5.3-33.5" />
+                        </svg> Thank you! Your message has been sent successfully.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-12 relative bg-white/50 dark:bg-darkbg/50">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 text-center md:text-left">
+                    &copy; 2026 <span class="font-bold text-slate-900 dark:text-white">Mengly Pun</span>. All rights
+                    reserved.
+                </p>
+            </div>
+
+            <!-- Quick Footer Links -->
+            <div class="flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+                <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                <a href="#projects"
+                    class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Back to top button -->
+            <a href="#" aria-label="Back to top"
+                class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="1em" height="1em"
+                    fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em">
+                    <path
+                        d="M214.6 17.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 117.3V488c0 17.7 14.3 32 32 32s32-14.3 32-32V117.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // DOM Elements
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        // Dark/Light Theme Switching Logic
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('iconMoon').classList.toggle('hidden', !isDark);
+            document.getElementById('iconSun').classList.toggle('hidden', isDark);
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close Mobile Menu on Link Click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Project Category Filter Logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button state
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white');
+                    b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                btn.classList.add('bg-brand-600', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+
+                // Filter cards
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Form Submit Handler: sends directly to Telegram
+        const TELEGRAM_BOT_TOKEN = '9285602673:AAG_BRBO9xtLlhZmOxscYiDrTz3OI_zqpdw';
+        const TELEGRAM_CHAT_ID = '807043158';
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const btnLabel = btn.querySelector('span');
+            const originalLabel = btnLabel.textContent;
+
+            const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            const text =
+                '📩 <b>New portfolio message</b>\n\n' +
+                '<b>Name:</b> ' + esc(name) + '\n' +
+                '<b>Email:</b> ' + esc(email) + '\n' +
+                '<b>Subject:</b> ' + esc(subject) + '\n\n' +
+                esc(message);
+
+            btn.disabled = true;
+            btnLabel.textContent = 'Sending...';
+            formSuccess.classList.add('hidden');
+
+            try {
+                const res = await fetch(
+                    'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage',
+                    {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: text,
+                            parse_mode: 'HTML'
+                        })
+                    }
+                );
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.description || 'Telegram error');
+
+                contactForm.reset();
+                formSuccess.textContent = 'Thank you! Your message has been sent successfully.';
+            } catch (err) {
+                console.error(err);
+                formSuccess.textContent = 'Sorry, something went wrong. Please email me directly at punmengly168@gmail.com.';
+            } finally {
+                formSuccess.classList.remove('hidden');
+                btn.disabled = false;
+                btnLabel.textContent = originalLabel;
+                setTimeout(() => formSuccess.classList.add('hidden'), 6000);
+            }
+        });
+    </script>
+</body>
+
+</html>
